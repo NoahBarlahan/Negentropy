@@ -1,0 +1,42 @@
+#pragma once
+#include <math.h>
+// Bench reference only; no walking controller.
+constexpr bool WALKING_ENABLED = false;
+constexpr float HEIGHT_MM = 152.4000000f;
+constexpr float THIGH_LENGTH_MM = 66.3194000f;
+constexpr float SHIN_LENGTH_MM = NAN;
+constexpr float KNEE_AXIS_HEIGHT_MM = 41.3766000f;
+constexpr float FOOT_RADIUS_MM = 6.0000000f;
+constexpr int LEFT_HIP_ZERO_US = 1500;
+constexpr int LEFT_HIP_MIN_US = 1100;
+constexpr int LEFT_HIP_MAX_US = 1900;
+constexpr int LEFT_HIP_DIRECTION = 1;
+constexpr float LEFT_HIP_US_PER_DEGREE = NAN;
+constexpr int LEFT_KNEE_ZERO_US = 1500;
+constexpr int LEFT_KNEE_MIN_US = 1100;
+constexpr int LEFT_KNEE_MAX_US = 1900;
+constexpr int LEFT_KNEE_DIRECTION = 1;
+constexpr float LEFT_KNEE_US_PER_DEGREE = NAN;
+constexpr int RIGHT_HIP_ZERO_US = 1500;
+constexpr int RIGHT_HIP_MIN_US = 1100;
+constexpr int RIGHT_HIP_MAX_US = 1900;
+constexpr int RIGHT_HIP_DIRECTION = 1;
+constexpr float RIGHT_HIP_US_PER_DEGREE = NAN;
+constexpr int RIGHT_KNEE_ZERO_US = 1500;
+constexpr int RIGHT_KNEE_MIN_US = 1100;
+constexpr int RIGHT_KNEE_MAX_US = 1900;
+constexpr int RIGHT_KNEE_DIRECTION = 1;
+constexpr float RIGHT_KNEE_US_PER_DEGREE = NAN;
+constexpr float GAIT_STEP_MM = 5.0000000f;
+constexpr float GAIT_LIFT_MM = 4.0000000f;
+constexpr float GAIT_PERIOD_S = 4.0000000f;
+constexpr float PITCH_KP = 0.0000000f;
+constexpr float PITCH_KI = 0.0000000f;
+constexpr float PITCH_KD = 0.0000000f;
+constexpr float PITCH_SETPOINT_DEG = 0.0000000f;
+constexpr float PITCH_OUTPUT_LIMIT_US = 100.0000000f;
+constexpr float ROLL_KP = 0.0000000f;
+constexpr float ROLL_KI = 0.0000000f;
+constexpr float ROLL_KD = 0.0000000f;
+constexpr float ROLL_SETPOINT_DEG = 0.0000000f;
+constexpr float ROLL_OUTPUT_LIMIT_US = 100.0000000f;

@@ -1,0 +1,51 @@
+UNO R4 MINIMA - SERVO ZERO ONLY
+
+Open firmware/servo_zero_uno_r4/servo_zero_uno_r4.ino in Arduino IDE.
+Boards Manager: Arduino UNO R4 Boards. Board: Arduino UNO R4 Minima.
+Library Manager: Servo by Arduino. Choose the USB port and upload.
+No ESP32 library, IMU or dashboard is needed for this sketch.
+
+POWER: Use external regulated 5-6 V for MG996R servos. Do not power these servos
+from the UNO 5V pin. Arduino's R4 Minima documentation explicitly recommends an
+external supply for servo motors. The board's 5V pin is not an independent servo
+power supply. Do not connect a 12V supply directly to a servo.
+
+SIGNAL WIRES
+  index 0 = left hip   -> D3
+  index 1 = left knee  -> D5
+  index 2 = right hip  -> D6
+  index 3 = right knee -> D9
+  Red servo wire -> external supply positive.
+  Brown/black -> external supply ground.
+  UNO GND -> external supply ground.
+  UNO USB-C -> computer for code and serial commands.
+Test one servo at a time with the horn/linkage disconnected. Only one output
+is active; switching servos releases the previous joint. Keep the robot supported.
+
+ARDUINO IDE ONLY
+1. Open Serial Monitor, select 115200 baud and Newline line ending.
+2. Send ZERO 0 1500 and press Enter. Servo 0 receives 1500 microseconds.
+3. Adjust gently, e.g. ZERO 0 1510. Initial limits are 1100..1900 us; these are
+   conservative bench limits, not measured safe travel for your assembled robot.
+4. Once aligned, write that value into ZERO_US[0] near the top of the sketch.
+5. Send STOP before switching power off or working on the linkage.
+6. Repeat indices 1,2,3. CENTER 0 goes to the value stored in ZERO_US[0].
+   SHOW prints configured values, not measured shaft angles.
+7. Re-upload to retain edited ZERO_US values. Typed commands alone are not saved
+   to the board across power cycles. The .bat Python tool can save them to PC JSON.
+
+The first movement may jump because the board does not know the shaft position.
+There is no automatic startup movement. Manual mode holds the last requested
+position until STOP, reset or power removal. Disconnecting Serial Monitor alone
+does not guarantee a stop. STOP disables torque; support the robot first.
+
+OPTIONAL PC TOOL
+Close Serial Monitor and run root zero_servos.bat. It uses the same ZERO protocol
+and records acknowledged zero pulses in data/robot_settings.json when you enter
+SAVE. The tool sends WATCHDOG ON then periodic PING commands. Without a heartbeat,
+the Uno stops its outputs after 3 seconds. No .bat is required to use Serial Monitor.
+
+Official power guidance:
+https://docs.arduino.cc/resources/datasheets/ABX00080-datasheet.pdf
+Servo library:
+https://github.com/arduino-libraries/Servo

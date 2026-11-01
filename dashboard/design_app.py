@@ -312,7 +312,7 @@ overview,motion,cad,inputs,loading,comparison,guide=st.tabs(["Robot & balance","
 with cad:
     st.subheader('Finalize dimensions for SolidWorks')
     st.write('Export just the dimensions you will use to build the waist, legs and feet.')
-    st.caption('Exports the current model. After editing goals, press Optimize my design first; manual dimension changes in Advanced inputs are included immediately.')
+    st.caption('Exports the current model. After editing goals, press Optimize for walking first; manual dimension changes in Advanced inputs are included immediately.')
     if result:
         current=effective(c)
         cols=st.columns(3)
@@ -657,7 +657,7 @@ with motion:
     with st.expander('Advanced timing overrides'):
         period=motion_input('motion_period','Full cycle duration (s)',.4,10.,1.6,.05)
         duty=motion_input('motion_duty','Stance fraction of each leg cycle',.5,.8,.6,.01)
-        cycles=st.selectbox('Cycles to preview',[1,2,3,4],index=1,key='motion_cycles')
+        cycles=st.selectbox('Cycles to preview',[1,2,3,4],index=None if 'motion_cycles' in st.session_state else 1,key='motion_cycles')
     st.caption('Timing is selected automatically after height optimization. Manual timing changes affect the preview; they do not establish dynamic balance or simulate servo response.')
     signature=(dumps(c),period,duty,cycles) if result else None
     if st.button('Build walking preview',key='build_preview',disabled=result is None or c['foot_model']!='Rounded nub'):

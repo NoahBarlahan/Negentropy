@@ -1,0 +1,146 @@
+ONE SERVO ON D7 - CURRENT ZEROING SKETCH
+Open firmware/servo_zero_d7/servo_zero_d7.ino in Arduino IDE.
+Select UNO R4 Minima, upload, then Serial Monitor at 115200 baud with Newline.
+Send just 1500 (not ZERO 0 1500). Adjust e.g. 1510. STOP releases the servo.
+Only D7 is used. Nothing moves on boot. CENTER uses ZERO_US in the sketch.
+Record the zero for each servo, STOP and switch servo power off before swapping
+its wires. Test with linkage disconnected. The initial movement may jump.
+Servo red needs external regulated 5-6V; ground goes to supply GND and UNO GND.
+The UNO 5V pin is not the servo power source. UNO itself is USB powered.
+Manual mode holds the last pulse until STOP, reset or power off. Commands are
+not remembered after reboot; edit ZERO_US and re-upload to retain a reference.
+The root zero_servos.bat uses the earlier indexed protocol, not this simple sketch.
+
+OLDER MULTI-SERVO / IMU OPTIONS BELOW
+
+CURRENT TASK: UNO R4 MINIMA SERVO ZEROING ONLY
+Open firmware/servo_zero_uno_r4/servo_zero_uno_r4.ino in Arduino IDE.
+Read docs/UNO_R4_ZERO.txt first. No IMU or ESP32 code is required for this task.
+The ESP32/IMU instructions below are retained for future use.
+
+NEGENTROPY - START HERE
+
+VISIBLE ROOT FILES
+  run_dashboard.bat    Start the robot bench and geometry/CAD dashboard.
+  zero_servos.bat      Open the interactive servo-zero terminal.
+
+FOLDERS
+  dashboard/          App, original geometry designer, persistent settings code.
+  firmware/bench_tools/bench_tools.ino  ESP32 servo/IMU bench firmware.
+  tools/zero_servos.py Interactive PWM calibration tool.
+  tools/test_imu.py    BMI270 serial readout, recording and stationary check.
+  tools/test_imu.bat   Double-click to run the IMU test.
+  data/               Robot settings, settings history, sensor CSV trial logs.
+  cad/                Existing SolidWorks files/exports, preserved.
+  docs/               Setup, questions, model documentation and previews.
+  tests/dashboard/    Existing design and CAD tests.
+  tests/bench/        Settings, protocol and bench dashboard tests.
+  .runtime/           Dedicated environments; use launchers, not Run Python File.
+  archive/old_arduino/ Previous Arduino/ESP32 experiments; no files deleted.
+  archive/old_python/  Previous camera and balancing experiments.
+  archive/dashboard_versions/ Older dashboard ZIPs and layout backups.
+  archive/previous_experiments/ Older archives and models.
+Git metadata remains at the root; it is not application clutter.
+
+FIRST STEPS - NO HARDWARE IS REQUIRED TO OPEN THE DASHBOARD
+1. Double-click run_dashboard.bat; keep its terminal open.
+2. Open http://127.0.0.1:8502/ in a browser.
+3. The sidebar offers Robot setup & tuning and Geometry & CAD.
+4. Inspect dimensions. Enter the actual shin joint-to-reference length when known.
+5. Save settings; revisions are kept in data/settings_history/.
+
+YOUR MEASUREMENTS
+  Target overall height: 6 inches = 152.4 mm.
+  Hip axis to knee axis: 2.611 inches = 66.3194 mm.
+  Knee axis to floor in a particular pose: 1.629 inches = 41.3766 mm.
+The last measurement is NOT automatically a shin length. With a vertical shin,
+sphere center at its endpoint and no attachment offset, shin length would be
+knee height minus foot radius. Bent joints or offsets change that relationship.
+We have left shin_length_mm unconfirmed (null). Foot radius 6 mm is an assumption.
+Existing optimized CAD exports have been retained under cad/, not overwritten.
+
+ESP32 FIRMWARE PREPARATION
+1. Confirm exact ESP32 model and breakout board using ROBOT_QUESTIONS.txt.
+2. Open firmware/bench_tools/bench_tools.ino in Arduino IDE.
+3. Board support: ESP32 by Espressif Systems, Arduino core 3.x.
+4. Library Manager: SparkFun BMI270 Arduino Library.
+5. Choose the correct board and serial port. Review the example pin assignments:
+   servos 25,26,27,14; I2C SDA21/SCL22. These are classic ESP32 examples only.
+6. Once wiring/pins are verified, set PIN_CONFIG_CONFIRMED=true in the sketch.
+7. Upload. Boot leaves all servo outputs unattached. Serial baud is 115200.
+   Uploading opens/resets the board; do it with robot supported and servo power off.
+No software here has been flashed to your board automatically.
+
+WIRING
+  Servo red wires -> external regulated servo supply + (not ESP32 power pins).
+  Servo ground wires -> external supply ground distribution block.
+  ESP32 GND -> same ground block. ESP32 powered by USB.
+  Each servo signal -> its configured GPIO.
+  BMI270 -> 3.3 V, GND, configured SDA and SCL for a compatible I2C breakout.
+Check your breakout documentation for CS/address straps and logic supply ratings.
+Do not apply servo-supply voltage to the IMU or GPIOs. Do not route four MG996R
+power/ground currents through a solderless breadboard. Size supply, connectors, wiring and fusing for measured peak currents.
+
+ZERO EACH SERVO
+Support the robot / detach linkages before testing; first motion may jump.
+1. Close Arduino Serial Monitor (only one process can use a COM port).
+2. Double-click root zero_servos.bat and enter the ESP32 COM port.
+3. Index 0=left hip, 1=left knee, 2=right hip, 3=right knee.
+4. Enter e.g. 0 1500 to send a pulse to just that servo (microseconds, not degrees).
+   Initial saved travel limits are conservatively 1100..1900 us, NOT verified
+   MG996R mechanical limits. Start at the center; change in small increments.
+5. Wait for ESP32 OK ZERO acknowledgement. Verify actual mechanical alignment.
+6. Enter SAVE to store that pulse as the reference. Mechanical calibration remains
+   unconfirmed until zero, direction, degree mapping and limits are tested.
+7. STOP disables holding torque; QUIT stops PWM and closes the port.
+Selecting a different servo disables the previous servo. Keep the robot supported.
+The tool sends heartbeats; firmware disables PWM after 3 seconds without one.
+The firmware has no position feedback. A pulse is a requested position, not a
+measurement. Stored zero is not necessarily 90 degrees or an upright pose.
+Refresh the dashboard after CLI saves; stale dashboard saves refuse to overwrite
+a changed settings file. Do not run calibration and IMU capture simultaneously.
+
+BMI270 TEST
+1. Keep servos unpowered; hold IMU stationary on a stable surface.
+2. Double-click tools/test_imu.bat and enter COM port, or from the project root:
+   .runtime\dashboard\Scripts\python.exe tools\test_imu.py --port COM5 --seconds 10
+3. Values are printed and saved with settings under data/runs/.
+4. Near stationary, acceleration magnitude should be near 1 g; gyro near zero.
+   The test checks broad 0.7..1.3 g and mean |gyro| <15 deg/s thresholds; this is
+   a sanity check, not Bosch self-test or full calibration.
+5. Repeat while tilting and rotating each axis. Acceleration axis values should
+   change; rotation rate should respond then settle when motion stops. Check all
+   six orientations (+/- each axis), looking for roughly +/-1 g on that axis.
+6. Pitch/roll columns are ACCELEROMETER-ONLY tilt. Movement acceleration corrupts
+   them; they are not a fused walking orientation or a stable yaw heading.
+The dashboard can capture 5 seconds and show actual recorded IMU plots. No fake
+sensor data or automatic claim of a working sensor appears when disconnected.
+
+TUNING HISTORY AND FUTURE CONTROLLER
+Gains can be saved now, but no PID balance or walking controller exists yet.
+Candidate KP/KI/KD are stored at zero initially, with explicit units. Settings and
+trial data remain separate from design optimization. Saving is not sending to
+hardware. Trials retain a copy of the settings so later comparisons are possible.
+Future CSV telemetry can include setpoint_deg,error_deg,p_term,i_term,d_term,
+output_us; the dashboard will plot columns that actually exist. Bench firmware
+does not calculate these PID terms. Changes to saved gains cannot change a robot
+controller until that controller and explicit parameter protocol are implemented.
+Download robot_config.h as a future code reference; WALKING_ENABLED=false and
+unknown shin length is NAN. This deliberate gate prevents treating unfinished
+calibration as a usable walker. No automated gain learning or motor experiment.
+
+DEPENDENCIES / TESTS
+  .runtime\dashboard\Scripts\python.exe -m pip install -r dashboard\requirements.txt
+  .runtime\dashboard\Scripts\python.exe -m pytest tests/bench -q
+Use the launchers so the dashboard's dedicated Python environment is selected.
+If recreating an environment, create it at .runtime/dashboard and install the
+requirements there. No environment activation is needed.
+
+REFERENCES
+https://docs.sparkfun.com/SparkFun_Qwiic_6DoF_BMI270/hardware_overview/
+https://github.com/sparkfun/SparkFun_BMI270_Arduino_Library/tree/main/examples/Example01_BasicReadingsI2C
+https://docs.espressif.com/projects/arduino-esp32/en/latest/api/ledc.html
+
+UNO R4 MINIMA SERVO-ONLY OPTION: use firmware/servo_zero_uno_r4/servo_zero_uno_r4.ino. See docs/UNO_R4_ZERO.txt. This version uses Arduino Serial Monitor and has no IMU code. Servo power must still be external.
+
+

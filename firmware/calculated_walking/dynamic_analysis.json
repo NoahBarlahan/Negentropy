@@ -1,0 +1,32 @@
+{
+  "step_mm": 15,
+  "lift_mm": 3,
+  "cycle_s": 1.0,
+  "step_interval_s": 0.5,
+  "nominal_speed_mm_s": 30.0,
+  "forward_lean_deg": 3.0,
+  "stance_fraction": 0.6,
+  "speed_increase_factor": 12.0,
+  "joint_speed_deg_s": 130.65165951140784,
+  "hip_angles_deg": [
+    6.17,
+    18.94
+  ],
+  "knee_angles_deg": [
+    -38.65,
+    -22.53
+  ],
+  "screening_gravity_load_Nm": 0.05455600124848633,
+  "mean_modeled_com_height_mm": 72.50804889926741,
+  "lipm_natural_time_s": 0.08598699496666888,
+  "steady_forward_capture_offset_mm": 2.5796098490000663,
+  "sagittal_required_zmp_outside_active_point_interval_max_mm": 8.620971452434068,
+  "balance_validation": "NOT PASSED / NOT SOLVED: ZMP residual, lateral dynamics and tracking remain uncorrected.",
+  "limitations": [
+    "Prescribed hip motion is not achieved or measured body motion.",
+    "The simplified ZMP diagnostic does not solve whole-body dynamics and omits torso angular momentum.",
+    "Faster movement and forward lean cannot guarantee forward momentum or lateral balance.",
+    "Same provisional shin length, masses, pulse references and pulse/degree calibration as previous experiment.",
+    "Startup phase advances while entering; transient ground forces and COM acceleration are not solved."
+  ]
+}

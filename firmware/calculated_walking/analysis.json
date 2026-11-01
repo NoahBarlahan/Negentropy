@@ -1,0 +1,80 @@
+{
+  "thigh_mm": 66.3194,
+  "assumed_shin_mm": 35.376599999999996,
+  "measured_knee_floor_mm": 41.376599999999996,
+  "assumed_foot_radius_mm": 6.0,
+  "hip_height_mm": 105.51102215103748,
+  "modeled_overall_height_mm": 134.5110221510375,
+  "requested_overall_height_mm": 152.4,
+  "step_mm": 5.0,
+  "same_foot_stride_mm": 10.0,
+  "lift_mm": 3.0,
+  "cycle_s": 4.0,
+  "step_interval_s": 2.0,
+  "stance_fraction": 0.7,
+  "nominal_speed_mm_s": 2.5,
+  "screened_candidates": 9,
+  "passing_candidates": 5,
+  "min_knee_bend_deg": 24.643686525706407,
+  "hip_range_deg": [
+    6.76,
+    13.8
+  ],
+  "knee_range_deg": [
+    -38.65,
+    -24.64
+  ],
+  "stand_angles_deg": [
+    8.640987297359361,
+    -25.0
+  ],
+  "peak_joint_speed_deg_s": 36.55810052492484,
+  "screening_peak_Nm": 0.04995247793243925,
+  "assumed_working_allowance_Nm": 0.269682875,
+  "min_interpolated_clearance_mm": -0.0009634897495894995,
+  "max_stance_height_error_mm": 0.000982637838700326,
+  "rejected": [
+    {
+      "bend": 15,
+      "reason": "Margin / assumed torque / speed screening"
+    },
+    {
+      "bend": 20,
+      "reason": "Margin / assumed torque / speed screening"
+    },
+    {
+      "bend": 50,
+      "reason": "Frame 0: R_knee envelope penetrates ground."
+    },
+    {
+      "bend": 55,
+      "reason": "Frame 0: L_knee envelope penetrates ground. R_knee envelope penetrates ground."
+    }
+  ],
+  "dynamic_balance": "NOT EVALUATED",
+  "assumptions": [
+    "Shin vertical at measured knee-to-floor height; 6 mm spherical foot; no attachment offsets.",
+    "Six-inch overall height does not determine hip height without body dimensions. Body envelope remains the default, not a fitted measurement.",
+    "Manual default masses and 6 V torque reference; actual masses, power supply, joint offsets and pulse/degree slopes are unconfirmed.",
+    "The hip path is prescribed. No IMU, friction, impacts, lateral balance, self-collision or actual servo tracking is solved."
+  ],
+  "provisional_pulse_ranges_us": [
+    [
+      1551,
+      1622
+    ],
+    [
+      1364,
+      1504
+    ],
+    [
+      1448,
+      1519
+    ],
+    [
+      1496,
+      1637
+    ]
+  ],
+  "quantized_command_min_clearance_mm": -0.009186946523640285
+}

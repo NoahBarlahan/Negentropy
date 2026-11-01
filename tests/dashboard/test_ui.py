@@ -3,7 +3,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 from config import defaults,dumps
 
-APP=Path(__file__).resolve().parents[1]/'app.py'
+APP=Path(__file__).resolve().parents[2]/'dashboard'/'design_app.py'
 
 
 def test_cad_export_follows_units_and_snapshot_stays_frozen_after_edit():
@@ -217,3 +217,4 @@ def test_rounded_controls_and_walking_animation_export_and_stale_inputs():
     assert not app.exception
     assert app.slider(key='L_foot_angle__s').value==-20
     assert app.button(key='build_preview').disabled
+

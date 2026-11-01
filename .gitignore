@@ -28,3 +28,9 @@ InitialCameraDebug.*backup*
 .dashboard-venv/
 .pytest_cache/
 test-results.xml
+
+# Organized local runtime and robot measurements
+.runtime/
+data/
+archive/runtime_cache/
+archive/old_python/.balance-build/

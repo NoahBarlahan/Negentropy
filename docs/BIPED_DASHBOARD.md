@@ -1,8 +1,8 @@
-# Biped Studio — four MG996R servos
+# Biped Studio â€” four MG996R servos
 
 **Rounded-foot update:** the default now uses spherical nubs with no ankles. Select **Foot contact model** in the sidebar. In **Walking preview**, press **Build walking preview**, then Play; use the frame slider to inspect motion. This is a **kinematic stepping preview**, not a prediction of real-world balance. [Contact assumptions, motion controls and equations](WALKING_PREVIEW.md).
 
-A local Streamlit dashboard for a two-leg robot with hip pitch and knee pitch on each leg, rigid feet, a flat upper platform, and editable lumped masses. The dashboard app and modules live directly in the Negentropy project root.
+A local Streamlit dashboard for a two-leg robot with hip pitch and knee pitch on each leg, rigid feet, a flat upper platform, and editable lumped masses. The dashboard lives in dashboard/. Start it with the root run_dashboard.bat launcher; use the sidebar to choose the bench notebook or Geometry & CAD.
 
 Use **Length units** in the sidebar to switch between millimeters and inches. Dimension inputs, derived lengths, plot coordinates and comparison CSVs follow the selection. Switching units preserves the physical design; inch entries convert with exactly 25.4 mm/in. JSON configurations retain their existing millimeter schema, so older saved designs still load in either view. Mass, angles, force and torque units stay unchanged; source specifications and SI equation examples keep their explicitly labeled reference units.
 
@@ -10,7 +10,7 @@ Use **Length units** in the sidebar to switch between millimeters and inches. Di
 
 After editing requirements, geometry, pose or masses, press **Calculate & apply a good guess**. It searches the Dimension comparison ranges and sample count, adding current left-leg lengths inside the bounds. It tests common lengths on both legs and derives pelvis height from the lowest foot point. Rounded-foot suggestions screen geometry/reach/contact clearance and supported-pelvis gravity loads; static Stance is not required and dynamic balance is not evaluated. Flat soles also require their static stance check. It applies only the four lengths, pelvis z and grounded mode; requirements, angles and masses/CoMs stay fixed.
 
-The default priority is **Height near middle of required band**. For a 4–8 inch height band, the preferred height is 6 inches. The search first minimizes absolute error from that height; ties favor lower worst screening torque utilization, then a smaller total change to the four leg lengths. You can instead prioritize **Lowest screening torque** or **Smallest length change**. These are ordered comparisons, with no hidden score weights. The midpoint is a preference inside your requirements, not a second independent geometric constraint.
+The default priority is **Height near middle of required band**. For a 4â€“8 inch height band, the preferred height is 6 inches. The search first minimizes absolute error from that height; ties favor lower worst screening torque utilization, then a smaller total change to the four leg lengths. You can instead prioritize **Lowest screening torque** or **Smallest length change**. These are ordered comparisons, with no hidden score weights. The midpoint is a preference inside your requirements, not a second independent geometric constraint.
 
 Open **How the calculated good guess was derived** above the robot to see search bounds, rejected constraints, before/after dimensions, the chosen candidate's metrics and up to five passing alternatives. A no-solution search leaves inputs unchanged. For example, length changes cannot correct a tilted sole at fixed angles, reduce a manually entered mass, or add a missing payload. Expand bounds or revise the failed assumptions instead of expecting the calculator to relax a requirement.
 
@@ -23,28 +23,28 @@ Every candidate uses the existing FK, CoM, contact and gravity model. Rounded-fo
 Open `C:\Users\noah\Desktop\Personal Engineering\Code Projects\Negentropy` in VS Code. In a PowerShell terminal:
 
 ```powershell
-py -3.12 -m venv .dashboard-venv
-.\.dashboard-venv\Scripts\python.exe -m pip install -r dashboard-requirements.txt
-.\.dashboard-venv\Scripts\python.exe -m streamlit run app.py --server.port 8502
+py -3.12 -m venv .runtime\dashboard
+.\.runtime\dashboard\Scripts\python.exe -m pip install -r dashboard/requirements.txt
+.\.runtime\dashboard\Scripts\python.exe -m streamlit run dashboard/app.py --server.port 8502
 ```
 
-Open the local URL printed by Streamlit, here `http://localhost:8502`. Stop with Ctrl+C. Activation is unnecessary, so PowerShell execution-policy settings do not need to change. In VS Code, select `.dashboard-venv\Scripts\python.exe` as the Python interpreter if you want editor completion.
+Open the local URL printed by Streamlit, here `http://localhost:8502`. Stop with Ctrl+C. Activation is unnecessary, so PowerShell execution-policy settings do not need to change. In VS Code, select `.runtime\dashboard\Scripts\python.exe` as the Python interpreter if you want editor completion.
 
 If this copy already has its virtual environment and dependencies installed, run the third command; otherwise run all three setup commands once. No hardware connection, credentials, ROS, CAD integration or motor control is required.
 
 Run the engineering and UI tests:
 
 ```powershell
-.\.dashboard-venv\Scripts\python.exe -m pytest dashboard_tests -q
+.\.runtime\dashboard\Scripts\python.exe -m pytest tests/dashboard -q
 ```
 
-`dashboard-requirements.txt` specifies compatible major versions. `dashboard-requirements-tested.txt` records the exact direct-package versions used for validation. The root project's requirements remain unchanged.
+`dashboard/requirements.txt` specifies compatible major versions. `dashboard/requirements-tested.txt` records the exact direct-package versions used for validation. The root project's requirements remain unchanged.
 
 ## First walkthrough
 
-1. Start from 65 mm thigh/shin lengths, measured between joint/reference locations. The initial −20° hip, +40° knee and assumed 6 mm spherical nubs touch ground at approximately 128.16 mm hip height; overall envelope height is approximately 157.16 mm. Rounded contacts have no sole angle. Every non-sourced value is an assumption.
+1. Start from 65 mm thigh/shin lengths, measured between joint/reference locations. The initial âˆ’20Â° hip, +40Â° knee and assumed 6 mm spherical nubs touch ground at approximately 128.16 mm hip height; overall envelope height is approximately 157.16 mm. Rounded contacts have no sole angle. Every non-sourced value is an assumption.
 2. Change the thigh with its slider, then type its numeric value. Both controls stay synchronized. Feet can leave or penetrate the ground: no automatic leveling or repositioning occurs. Press **Place lowest selected sole on ground** to explicitly translate only pelvis z. This does not guarantee that the other selected foot contacts correctly.
-3. Try changing the knee by 10°. Inspect the foot pitch and lowest edge in the side view. A tilted sole does not contribute its whole rectangle to support. Restore defaults before comparing other effects.
+3. Try changing the knee by 10Â°. Inspect the foot pitch and lowest edge in the side view. A tilted sole does not contribute its whole rectangle to support. Restore defaults before comparing other effects.
 4. In **Mass distribution**, enter the CAD masses and local mass centers of your printed parts. The hip cases are on the pelvis; knee cases are on the thighs. Changing length does not automatically move a manually entered CoM or change its mass. The same distinction applies to visual servo-center offsets versus servo mass centers.
 5. Add a payload and move its local x or y coordinate. Observe the whole-robot CoM, projection, support margin, and stance reaction forces. Use the front/top views to inspect lateral geometry. No powered hip roll or ankle is present.
 6. Switch to **Pelvis fixed** to explore unsupported foot motion or IK. The external fixture supports the pelvis in every direction. The torque table now represents suspended legs; no free-standing equilibrium is claimed.
@@ -59,7 +59,7 @@ Run the engineering and UI tests:
 | `model.py` | SI FK/IK, transforms, CoM, actual sole contacts, convex support margin, static reactions and joint moments |
 | `plots.py` | 3D and orthographic views from the same calculated geometry |
 | `sweep.py` | Explicit finite-grid comparison and ranking protocol |
-| `app.py` | Streamlit controls, explanations, tables and exports |
+| `dashboard/design_app.py` | Streamlit controls, explanations, tables and exports |
 | `example_config.json` | Clearly documented initial assumptions; import through the sidebar |
 | `SOURCES_AND_MODEL.md` | Coordinate frames, equations, provenance and scope |
 | `VALIDATION.md` | Executed checks and practical limits |
@@ -88,7 +88,7 @@ Actual payload, mass estimates, weight budget, joint limits, foot attachments an
 hardware assumptions remain in Advanced inputs. They are preserved as constraints.
 
 Three positive-progress motion profiles use step lengths of 3%, 5%, 8% of height
-(clipped to 3–20 mm), paired with lifts of 2.5%, 3.5%, 4.5% (clipped to 3–10 mm).
+(clipped to 3â€“20 mm), paired with lifts of 2.5%, 3.5%, 4.5% (clipped to 3â€“10 mm).
 For each, 18 link-ratio/knee-bend geometries solve the requested envelope height.
 The best five screened candidates per profile are shortlisted, and the first to
 pass full two-cycle, 81-pose validation becomes that profile's candidate. The
@@ -150,7 +150,7 @@ Reference: [SOLIDWORKS import/link instructions](https://help.solidworks.com/202
 
 
 
-You can also double-click `run_dashboard.bat` from the project root. It uses the dashboard's dedicated interpreter and runs the root `app.py` on port 8502. Use `python -m pip` and `python -m streamlit` through that interpreter; no environment activation is needed.
+You can also double-click `run_dashboard.bat` from the project root. It uses the dashboard's dedicated interpreter and runs the root `dashboard/design_app.py` on port 8502. Use `python -m pip` and `python -m streamlit` through that interpreter; no environment activation is needed.
 
 
 

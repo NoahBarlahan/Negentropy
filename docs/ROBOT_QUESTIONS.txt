@@ -1,0 +1,28 @@
+ANSWER THESE BEFORE WE BUILD THE BIPED CONTROLLER
+
+1. Exact ESP32 board/model and the link or photo for the BMI270 breakout?
+2. Are all four servos ordinary positional MG996R (not continuous rotation)?
+   Which servo is each hip/knee? Give signal GPIOs and I2C SDA/SCL when chosen.
+3. What servo supply voltage/current and battery/regulator will you use?
+   How is the external servo supply connected to ESP32 ground?
+4. Is your 1.629-inch measurement knee-axis-to-floor with the shin vertical?
+   Give actual knee-axis-to-foot-center length, rounded foot radius, attachment
+   offsets, hip spacing, and confirm the 2.611-inch thigh measurement.
+5. What does the assembled robot weigh, where are battery/body masses, and
+   roughly what mass is on each printed leg? Are CAD files/dimensions finalized?
+6. After bench testing, give zero pulse, safe minimum/maximum pulse, positive
+   direction, and two measured pulse/angle points for EACH joint.
+7. Where is the IMU mounted? When upright, which marked sensor axis points
+   forward, left and up? Send stationary/tilt test results or the recorded CSV.
+8. Does the hardware have only hip pitch and knee pitch (four servos), or is
+   lateral hip roll / ankle movement available? Rounded point feet still?
+9. Can the first tests use a support stand/tether and a physical power cutoff?
+   What floor surface and first goal: supported standing, weight shift, or a
+   single supported step? Speed can remain unimportant.
+10. Which environment do you prefer for uploading: Arduino IDE or PlatformIO?
+    Does USB logging remain connected during early tests?
+
+Do not guess PID gains yet. We first need measured axes, calibrated joint travel,
+loop timing, masses, actuator behavior and the available balance degrees of
+freedom. Four pitch joints plus rounded feet may require mechanical changes or
+a dynamic walking strategy; slowing down alone does not provide lateral balance.
