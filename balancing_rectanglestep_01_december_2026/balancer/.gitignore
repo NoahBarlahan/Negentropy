@@ -1,0 +1,8 @@
+.pio/
+.venv/
+logs/
+__pycache__/
+
+tests/*.exe
+tests/*.obj
+.zig-cache/

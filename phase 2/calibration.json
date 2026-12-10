@@ -1,0 +1,19 @@
+{
+  "calibration": {
+    "version": 1,
+    "compat": 27020002,
+    "axes": "right,forward,up",
+    "units": "gyro:deg/s;gravity:m/s2",
+    "bias": [
+      0.0146341464,
+      0.290453523,
+      0.134127289
+    ],
+    "gravity": [
+      -0.0238148253,
+      -0.0880796909,
+      9.9224844
+    ]
+  },
+  "sha256": "de054af74856c823ac7bb96d9cde37066f4ba182516aa4e379733e845b3a8e31"
+}
